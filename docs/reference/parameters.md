@@ -206,50 +206,6 @@ If unset, skimage uses 1/8 of the patch height and width: 375 pixels at `patch_w
 
 sopa applies a gaussian filter to each patch before Cellpose. Cellpose applies no smoothing by default. `0` turns the filter off. Raise it only if your images are noisy enough to need smoothing before segmentation.
 
-## Mesmer options
-
-Parameters used by the MesmerSegmentation tool.
-
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `mesmer_segmentation_level` | integer |  | Segmentation level passed to Mesmer as `--segmentation-level` (legacy option). Unset by default. |
-| `mesmer_maxima_threshold` | number | `0.1` | Mesmer maxima threshold. Lower values give more cells; higher values give fewer cells. |
-| `mesmer_interior_threshold` | number | `0.3` | Mesmer interior threshold. Higher values give smaller nuclei and cells. |
-| `mesmer_maxima_smooth` | number | `0` | Smoothing applied to Mesmer's maxima signal. Higher values give more regular shapes. |
-| `mesmer_min_nuclei_area` | number | `40` | Minimum nucleus area in pixels². Smaller nuclei are removed by Mesmer. |
-| `mesmer_remove_border_cells` | boolean | `true` | Remove cells that touch the image border. |
-| `mesmer_pixel_expansion` | integer | `3` | Number of pixels to expand each Mesmer cell after segmentation. |
-| `mesmer_padding` | integer | `0` | Number of pixels to crop from each side of the image before Mesmer segmentation. |
-| `mesmer_transpose_mask` | boolean | `false` | Transpose the Mesmer output mask. Enable this only if the mask is flipped relative to the image. |
-
-## CellSAM options
-
-Parameters used by CellSAM for foundation model cell segmentation.
-
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `cellsam_bbox_threshold` | number | `0.4` | Confidence threshold for CellSAM cell detections. Lower values (0.3-0.4) find more cells on images unlike the training data. |
-| `cellsam_block_size` | integer | `600` | Tile size in pixels for whole-slide CellSAM processing. |
-| `cellsam_overlap` | integer | `250` | Overlap between CellSAM tiles, in pixels. Set it to at least the typical cell diameter. |
-| `cellsam_iou_depth` | integer | `250` | Distance in pixels searched for duplicate cells at tile boundaries. |
-| `cellsam_iou_threshold` | number | `0.5` | IoU above which two overlapping cells at a tile boundary are merged. |
-| `cellsam_use_wsi` | boolean | `true` | Process the image in tiles (whole-slide mode). Required for large images. |
-| `cellsam_gauge_cell_size` | boolean | `false` | Run a first CellSAM pass to estimate cell size before segmentation. |
-| `cellsam_low_contrast_enhancement` | boolean | `false` | Apply contrast enhancement before segmentation, for low-contrast images. |
-| `cellsam_model_path` | string |  | Path to custom CellSAM model weights. If unset, the CellSAM generalist model is used (v1.2 when `DEEPCELL_ACCESS_TOKEN` is set). |
-| [`cellsam_min_area`](#cellsam_min_area) | integer | `200` | Remove cells smaller than this many pixels². `0` keeps every cell. |
-| [`cellsam_remove_border_cells`](#cellsam_remove_border_cells) | boolean | `true` | Remove CellSAM cells that touch the image edge. |
-
-#### `cellsam_min_area`
-
-CellSAM counts each cell's pixels and applies the filter once, after the tiles are merged. The unit is pixels², not µm². At 0.28 µm/pixel, 200 pixels² is 15.7 µm². Cells with an area equal to the threshold are kept.
-
-`cellpose_min_area` measures the area of the cell polygon instead. On test cells the polygon area was 0.93-1.00 times the pixel count (median 0.99), so at the same value the two filters remove almost the same cells. `cellpose_min_area` defaults to 100.
-
-#### `cellsam_remove_border_cells`
-
-Cells cut by the image edge are incomplete, so they are removed by default. Set to `false` to keep them.
-
 ## KRONOS2 embedding options
 
 Options for KRONOS2 per-cell foundation-model embeddings
@@ -403,6 +359,50 @@ Parameters for the segmentation QC report.
 
 Set to `true` to write an HTML QC report per sample. The report is most complete when `enable_measurements` is `true`.
 
+## Mesmer options
+
+Parameters used by the MesmerSegmentation tool. Hidden in `--help` and the Seqera Platform launch form because Cellpose is the main segmentation method; show hidden parameters to set them.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mesmer_segmentation_level` (hidden) | integer |  | Segmentation level passed to Mesmer as `--segmentation-level` (legacy option). Unset by default. |
+| `mesmer_maxima_threshold` (hidden) | number | `0.1` | Mesmer maxima threshold. Lower values give more cells; higher values give fewer cells. |
+| `mesmer_interior_threshold` (hidden) | number | `0.3` | Mesmer interior threshold. Higher values give smaller nuclei and cells. |
+| `mesmer_maxima_smooth` (hidden) | number | `0` | Smoothing applied to Mesmer's maxima signal. Higher values give more regular shapes. |
+| `mesmer_min_nuclei_area` (hidden) | number | `40` | Minimum nucleus area in pixels². Smaller nuclei are removed by Mesmer. |
+| `mesmer_remove_border_cells` (hidden) | boolean | `true` | Remove cells that touch the image border. |
+| `mesmer_pixel_expansion` (hidden) | integer | `3` | Number of pixels to expand each Mesmer cell after segmentation. |
+| `mesmer_padding` (hidden) | integer | `0` | Number of pixels to crop from each side of the image before Mesmer segmentation. |
+| `mesmer_transpose_mask` (hidden) | boolean | `false` | Transpose the Mesmer output mask. Enable this only if the mask is flipped relative to the image. |
+
+## CellSAM options
+
+Parameters used by CellSAM for foundation model cell segmentation. Hidden in `--help` and the Seqera Platform launch form because Cellpose is the main segmentation method; show hidden parameters to set them.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `cellsam_bbox_threshold` (hidden) | number | `0.4` | Confidence threshold for CellSAM cell detections. Lower values (0.3-0.4) find more cells on images unlike the training data. |
+| `cellsam_block_size` (hidden) | integer | `600` | Tile size in pixels for whole-slide CellSAM processing. |
+| `cellsam_overlap` (hidden) | integer | `250` | Overlap between CellSAM tiles, in pixels. Set it to at least the typical cell diameter. |
+| `cellsam_iou_depth` (hidden) | integer | `250` | Distance in pixels searched for duplicate cells at tile boundaries. |
+| `cellsam_iou_threshold` (hidden) | number | `0.5` | IoU above which two overlapping cells at a tile boundary are merged. |
+| `cellsam_use_wsi` (hidden) | boolean | `true` | Process the image in tiles (whole-slide mode). Required for large images. |
+| `cellsam_gauge_cell_size` (hidden) | boolean | `false` | Run a first CellSAM pass to estimate cell size before segmentation. |
+| `cellsam_low_contrast_enhancement` (hidden) | boolean | `false` | Apply contrast enhancement before segmentation, for low-contrast images. |
+| `cellsam_model_path` (hidden) | string |  | Path to custom CellSAM model weights. If unset, the CellSAM generalist model is used (v1.2 when `DEEPCELL_ACCESS_TOKEN` is set). |
+| [`cellsam_min_area`](#cellsam_min_area) (hidden) | integer | `200` | Remove cells smaller than this many pixels². `0` keeps every cell. |
+| [`cellsam_remove_border_cells`](#cellsam_remove_border_cells) (hidden) | boolean | `true` | Remove CellSAM cells that touch the image edge. |
+
+#### `cellsam_min_area`
+
+CellSAM counts each cell's pixels and applies the filter once, after the tiles are merged. The unit is pixels², not µm². At 0.28 µm/pixel, 200 pixels² is 15.7 µm². Cells with an area equal to the threshold are kept.
+
+`cellpose_min_area` measures the area of the cell polygon instead. On test cells the polygon area was 0.93-1.00 times the pixel count (median 0.99), so at the same value the two filters remove almost the same cells. `cellpose_min_area` defaults to 100.
+
+#### `cellsam_remove_border_cells`
+
+Cells cut by the image edge are incomplete, so they are removed by default. Set to `false` to keep them.
+
 ## Mask smoothing options
 
 Parameters for optional mask smoothing before cell measurement.
@@ -484,7 +484,7 @@ Typically these options would be set in a Nextflow config file loaded for all pi
 | [`hook_url`](#hook_url) (hidden) | string |  | Incoming hook URL for messaging service |
 | `validate_params` (hidden) | boolean | `true` | Boolean whether to validate parameters against the schema at runtime |
 | `pipelines_testdata_base_path` (hidden) | string | `https://raw.githubusercontent.com/nf-core/test-datasets/` | Base URL or local path to location of pipeline test dataset files |
-| [`deepcell_cache_dir`](#deepcell_cache_dir) | string |  | Base directory for caching DeepCell/CellSAM model weights. The current username is appended automatically. |
+| [`deepcell_cache_dir`](#deepcell_cache_dir) (hidden) | string |  | Base directory for caching DeepCell/CellSAM model weights. The current username is appended automatically. |
 | [`container_cache_dir`](#container_cache_dir) | string |  | Directory for the Apptainer/Singularity image cache. Set this on any cluster where $HOME has a quota. |
 
 #### `publish_dir_mode`
