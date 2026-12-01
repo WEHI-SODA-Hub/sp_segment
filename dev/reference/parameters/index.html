@@ -944,28 +944,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mesmer-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mesmer options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cellsam-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CellSAM options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#kronos2-embedding-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -992,6 +970,28 @@
     <span class="md-ellipsis">
       
         Report options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mesmer-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesmer options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cellsam-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CellSAM options
       
     </span>
   </a>
@@ -1710,28 +1710,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mesmer-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mesmer options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cellsam-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CellSAM options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#kronos2-embedding-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1758,6 +1736,28 @@
     <span class="md-ellipsis">
       
         Report options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mesmer-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesmer options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cellsam-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CellSAM options
       
     </span>
   </a>
@@ -2147,159 +2147,6 @@ same as other parameters.</p>
 <p>If unset, skimage uses 1/8 of the patch height and width: 375 pixels at <code>patch_width_pixel</code> 3000. Setting a fixed value stops the kernel size changing with the patch size. Has no effect while <code>cellpose_clip_limit</code> is 0.</p>
 <h4 id="cellpose_gaussian_sigma"><code>cellpose_gaussian_sigma</code><a class="headerlink" href="#cellpose_gaussian_sigma" title="Permanent link">&para;</a></h4>
 <p>sopa applies a gaussian filter to each patch before Cellpose. Cellpose applies no smoothing by default. <code>0</code> turns the filter off. Raise it only if your images are noisy enough to need smoothing before segmentation.</p>
-<h2 id="mesmer-options">Mesmer options<a class="headerlink" href="#mesmer-options" title="Permanent link">&para;</a></h2>
-<p>Parameters used by the MesmerSegmentation tool.</p>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>mesmer_segmentation_level</code></td>
-<td>integer</td>
-<td></td>
-<td>Segmentation level passed to Mesmer as <code>--segmentation-level</code> (legacy option). Unset by default.</td>
-</tr>
-<tr>
-<td><code>mesmer_maxima_threshold</code></td>
-<td>number</td>
-<td><code>0.1</code></td>
-<td>Mesmer maxima threshold. Lower values give more cells; higher values give fewer cells.</td>
-</tr>
-<tr>
-<td><code>mesmer_interior_threshold</code></td>
-<td>number</td>
-<td><code>0.3</code></td>
-<td>Mesmer interior threshold. Higher values give smaller nuclei and cells.</td>
-</tr>
-<tr>
-<td><code>mesmer_maxima_smooth</code></td>
-<td>number</td>
-<td><code>0</code></td>
-<td>Smoothing applied to Mesmer's maxima signal. Higher values give more regular shapes.</td>
-</tr>
-<tr>
-<td><code>mesmer_min_nuclei_area</code></td>
-<td>number</td>
-<td><code>40</code></td>
-<td>Minimum nucleus area in pixels². Smaller nuclei are removed by Mesmer.</td>
-</tr>
-<tr>
-<td><code>mesmer_remove_border_cells</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Remove cells that touch the image border.</td>
-</tr>
-<tr>
-<td><code>mesmer_pixel_expansion</code></td>
-<td>integer</td>
-<td><code>3</code></td>
-<td>Number of pixels to expand each Mesmer cell after segmentation.</td>
-</tr>
-<tr>
-<td><code>mesmer_padding</code></td>
-<td>integer</td>
-<td><code>0</code></td>
-<td>Number of pixels to crop from each side of the image before Mesmer segmentation.</td>
-</tr>
-<tr>
-<td><code>mesmer_transpose_mask</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Transpose the Mesmer output mask. Enable this only if the mask is flipped relative to the image.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="cellsam-options">CellSAM options<a class="headerlink" href="#cellsam-options" title="Permanent link">&para;</a></h2>
-<p>Parameters used by CellSAM for foundation model cell segmentation.</p>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cellsam_bbox_threshold</code></td>
-<td>number</td>
-<td><code>0.4</code></td>
-<td>Confidence threshold for CellSAM cell detections. Lower values (0.3-0.4) find more cells on images unlike the training data.</td>
-</tr>
-<tr>
-<td><code>cellsam_block_size</code></td>
-<td>integer</td>
-<td><code>600</code></td>
-<td>Tile size in pixels for whole-slide CellSAM processing.</td>
-</tr>
-<tr>
-<td><code>cellsam_overlap</code></td>
-<td>integer</td>
-<td><code>250</code></td>
-<td>Overlap between CellSAM tiles, in pixels. Set it to at least the typical cell diameter.</td>
-</tr>
-<tr>
-<td><code>cellsam_iou_depth</code></td>
-<td>integer</td>
-<td><code>250</code></td>
-<td>Distance in pixels searched for duplicate cells at tile boundaries.</td>
-</tr>
-<tr>
-<td><code>cellsam_iou_threshold</code></td>
-<td>number</td>
-<td><code>0.5</code></td>
-<td>IoU above which two overlapping cells at a tile boundary are merged.</td>
-</tr>
-<tr>
-<td><code>cellsam_use_wsi</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Process the image in tiles (whole-slide mode). Required for large images.</td>
-</tr>
-<tr>
-<td><code>cellsam_gauge_cell_size</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Run a first CellSAM pass to estimate cell size before segmentation.</td>
-</tr>
-<tr>
-<td><code>cellsam_low_contrast_enhancement</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Apply contrast enhancement before segmentation, for low-contrast images.</td>
-</tr>
-<tr>
-<td><code>cellsam_model_path</code></td>
-<td>string</td>
-<td></td>
-<td>Path to custom CellSAM model weights. If unset, the CellSAM generalist model is used (v1.2 when <code>DEEPCELL_ACCESS_TOKEN</code> is set).</td>
-</tr>
-<tr>
-<td><a href="#cellsam_min_area"><code>cellsam_min_area</code></a></td>
-<td>integer</td>
-<td><code>200</code></td>
-<td>Remove cells smaller than this many pixels². <code>0</code> keeps every cell.</td>
-</tr>
-<tr>
-<td><a href="#cellsam_remove_border_cells"><code>cellsam_remove_border_cells</code></a></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Remove CellSAM cells that touch the image edge.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="cellsam_min_area"><code>cellsam_min_area</code><a class="headerlink" href="#cellsam_min_area" title="Permanent link">&para;</a></h4>
-<p>CellSAM counts each cell's pixels and applies the filter once, after the tiles are merged. The unit is pixels², not µm². At 0.28 µm/pixel, 200 pixels² is 15.7 µm². Cells with an area equal to the threshold are kept.</p>
-<p><code>cellpose_min_area</code> measures the area of the cell polygon instead. On test cells the polygon area was 0.93-1.00 times the pixel count (median 0.99), so at the same value the two filters remove almost the same cells. <code>cellpose_min_area</code> defaults to 100.</p>
-<h4 id="cellsam_remove_border_cells"><code>cellsam_remove_border_cells</code><a class="headerlink" href="#cellsam_remove_border_cells" title="Permanent link">&para;</a></h4>
-<p>Cells cut by the image edge are incomplete, so they are removed by default. Set to <code>false</code> to keep them.</p>
 <h2 id="kronos2-embedding-options">KRONOS2 embedding options<a class="headerlink" href="#kronos2-embedding-options" title="Permanent link">&para;</a></h2>
 <p>Options for KRONOS2 per-cell foundation-model embeddings</p>
 <p>KRONOS2 is a foundation model for multiplex spatial proteomics. These parameters control the optional step that adds a 768-value embedding to every cell after cell measurement.</p>
@@ -2560,6 +2407,159 @@ same as other parameters.</p>
 </table>
 <h4 id="generate_report"><code>generate_report</code><a class="headerlink" href="#generate_report" title="Permanent link">&para;</a></h4>
 <p>Set to <code>true</code> to write an HTML QC report per sample. The report is most complete when <code>enable_measurements</code> is <code>true</code>.</p>
+<h2 id="mesmer-options">Mesmer options<a class="headerlink" href="#mesmer-options" title="Permanent link">&para;</a></h2>
+<p>Parameters used by the MesmerSegmentation tool. Hidden in <code>--help</code> and the Seqera Platform launch form because Cellpose is the main segmentation method; show hidden parameters to set them.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mesmer_segmentation_level</code> (hidden)</td>
+<td>integer</td>
+<td></td>
+<td>Segmentation level passed to Mesmer as <code>--segmentation-level</code> (legacy option). Unset by default.</td>
+</tr>
+<tr>
+<td><code>mesmer_maxima_threshold</code> (hidden)</td>
+<td>number</td>
+<td><code>0.1</code></td>
+<td>Mesmer maxima threshold. Lower values give more cells; higher values give fewer cells.</td>
+</tr>
+<tr>
+<td><code>mesmer_interior_threshold</code> (hidden)</td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Mesmer interior threshold. Higher values give smaller nuclei and cells.</td>
+</tr>
+<tr>
+<td><code>mesmer_maxima_smooth</code> (hidden)</td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Smoothing applied to Mesmer's maxima signal. Higher values give more regular shapes.</td>
+</tr>
+<tr>
+<td><code>mesmer_min_nuclei_area</code> (hidden)</td>
+<td>number</td>
+<td><code>40</code></td>
+<td>Minimum nucleus area in pixels². Smaller nuclei are removed by Mesmer.</td>
+</tr>
+<tr>
+<td><code>mesmer_remove_border_cells</code> (hidden)</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Remove cells that touch the image border.</td>
+</tr>
+<tr>
+<td><code>mesmer_pixel_expansion</code> (hidden)</td>
+<td>integer</td>
+<td><code>3</code></td>
+<td>Number of pixels to expand each Mesmer cell after segmentation.</td>
+</tr>
+<tr>
+<td><code>mesmer_padding</code> (hidden)</td>
+<td>integer</td>
+<td><code>0</code></td>
+<td>Number of pixels to crop from each side of the image before Mesmer segmentation.</td>
+</tr>
+<tr>
+<td><code>mesmer_transpose_mask</code> (hidden)</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Transpose the Mesmer output mask. Enable this only if the mask is flipped relative to the image.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cellsam-options">CellSAM options<a class="headerlink" href="#cellsam-options" title="Permanent link">&para;</a></h2>
+<p>Parameters used by CellSAM for foundation model cell segmentation. Hidden in <code>--help</code> and the Seqera Platform launch form because Cellpose is the main segmentation method; show hidden parameters to set them.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cellsam_bbox_threshold</code> (hidden)</td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Confidence threshold for CellSAM cell detections. Lower values (0.3-0.4) find more cells on images unlike the training data.</td>
+</tr>
+<tr>
+<td><code>cellsam_block_size</code> (hidden)</td>
+<td>integer</td>
+<td><code>600</code></td>
+<td>Tile size in pixels for whole-slide CellSAM processing.</td>
+</tr>
+<tr>
+<td><code>cellsam_overlap</code> (hidden)</td>
+<td>integer</td>
+<td><code>250</code></td>
+<td>Overlap between CellSAM tiles, in pixels. Set it to at least the typical cell diameter.</td>
+</tr>
+<tr>
+<td><code>cellsam_iou_depth</code> (hidden)</td>
+<td>integer</td>
+<td><code>250</code></td>
+<td>Distance in pixels searched for duplicate cells at tile boundaries.</td>
+</tr>
+<tr>
+<td><code>cellsam_iou_threshold</code> (hidden)</td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>IoU above which two overlapping cells at a tile boundary are merged.</td>
+</tr>
+<tr>
+<td><code>cellsam_use_wsi</code> (hidden)</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Process the image in tiles (whole-slide mode). Required for large images.</td>
+</tr>
+<tr>
+<td><code>cellsam_gauge_cell_size</code> (hidden)</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Run a first CellSAM pass to estimate cell size before segmentation.</td>
+</tr>
+<tr>
+<td><code>cellsam_low_contrast_enhancement</code> (hidden)</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Apply contrast enhancement before segmentation, for low-contrast images.</td>
+</tr>
+<tr>
+<td><code>cellsam_model_path</code> (hidden)</td>
+<td>string</td>
+<td></td>
+<td>Path to custom CellSAM model weights. If unset, the CellSAM generalist model is used (v1.2 when <code>DEEPCELL_ACCESS_TOKEN</code> is set).</td>
+</tr>
+<tr>
+<td><a href="#cellsam_min_area"><code>cellsam_min_area</code></a> (hidden)</td>
+<td>integer</td>
+<td><code>200</code></td>
+<td>Remove cells smaller than this many pixels². <code>0</code> keeps every cell.</td>
+</tr>
+<tr>
+<td><a href="#cellsam_remove_border_cells"><code>cellsam_remove_border_cells</code></a> (hidden)</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Remove CellSAM cells that touch the image edge.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="cellsam_min_area"><code>cellsam_min_area</code><a class="headerlink" href="#cellsam_min_area" title="Permanent link">&para;</a></h4>
+<p>CellSAM counts each cell's pixels and applies the filter once, after the tiles are merged. The unit is pixels², not µm². At 0.28 µm/pixel, 200 pixels² is 15.7 µm². Cells with an area equal to the threshold are kept.</p>
+<p><code>cellpose_min_area</code> measures the area of the cell polygon instead. On test cells the polygon area was 0.93-1.00 times the pixel count (median 0.99), so at the same value the two filters remove almost the same cells. <code>cellpose_min_area</code> defaults to 100.</p>
+<h4 id="cellsam_remove_border_cells"><code>cellsam_remove_border_cells</code><a class="headerlink" href="#cellsam_remove_border_cells" title="Permanent link">&para;</a></h4>
+<p>Cells cut by the image edge are incomplete, so they are removed by default. Set to <code>false</code> to keep them.</p>
 <h2 id="mask-smoothing-options">Mask smoothing options<a class="headerlink" href="#mask-smoothing-options" title="Permanent link">&para;</a></h2>
 <p>Parameters for optional mask smoothing before cell measurement.</p>
 <p>Enable mask smoothing to reduce polygon complexity in segmentation masks. This can prevent StackOverflowError in QuPath's GeoJSON export when cell ROIs have overly complex/jagged boundaries.</p>
@@ -2747,7 +2747,7 @@ same as other parameters.</p>
 <td>Base URL or local path to location of pipeline test dataset files</td>
 </tr>
 <tr>
-<td><a href="#deepcell_cache_dir"><code>deepcell_cache_dir</code></a></td>
+<td><a href="#deepcell_cache_dir"><code>deepcell_cache_dir</code></a> (hidden)</td>
 <td>string</td>
 <td></td>
 <td>Base directory for caching DeepCell/CellSAM model weights. The current username is appended automatically.</td>
