@@ -62,12 +62,12 @@ run1,/path/to/aviti_run_dir,A1:A2,model_membrane_001,0
 run2,/path/to/aviti_run_dir2,A3,,
 ```
 
-| Column           | Required | Description                                                                                                                                                                                                  |
-| ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sample`         | yes      | Unique sample name.                                                                                                                                                                                          |
-| `run_dir`        | yes      | The run directory, containing `RunParameters.json` and `Projection/`.                                                                                                                                        |
-| `wells`          | no       | Wells to process, separated by `:`. Empty processes every well in `RunParameters.json`.                                                                                                                      |
-| `membrane_model` | no       | A Cellpose 3.x membrane model in `aviti_models_dir`. Empty uses Cellpose v4 SAM (`cellpose_pretrained_model`, default `cpsam_v2`).                                                                           |
+| Column           | Required | Description                                                                                                                                                                                                     |
+| ---------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`         | yes      | Unique sample name.                                                                                                                                                                                             |
+| `run_dir`        | yes      | The run directory, containing `RunParameters.json` and `Projection/`.                                                                                                                                           |
+| `wells`          | no       | Wells to process, separated by `:`. Empty processes every well in `RunParameters.json`.                                                                                                                         |
+| `membrane_model` | no       | A Cellpose 3.x membrane model in `aviti_models_dir`. Empty uses Cellpose v4 SAM (`cellpose_pretrained_model`, default `cpsam_v2`).                                                                              |
 | `cell_diameter`  | no       | Whole-cell diameter in pixels for this row. Overrides `aviti_wholecell_diameter` (SAM) or `aviti_membrane_diameter` (membrane model). `0` or empty uses the parameter. It does not change the nuclear diameter. |
 
 To compare membrane models on one run, add one row per model with the same

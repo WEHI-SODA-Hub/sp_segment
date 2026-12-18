@@ -5,21 +5,21 @@ samplesheet. Which directories appear depends on the steps each sample runs.
 
 ## Summary
 
-| Directory                   | Written when             | Main files                                          |
-| --------------------------- | ------------------------ | --------------------------------------------------- |
-| `extractmarkers/`           | `run_backsub = true`     | `<sample>_markers.csv`                              |
-| `backsub/`                  | `run_backsub = true`     | `<sample>.ome.tif`, markers CSV                     |
-| `combinechannels/`          | any segmentation         | `<sample>_combined_channels.tiff`                   |
-| `sopa/`                     | Cellpose                 | `<sample>.zarr`                                     |
-| `parquettotiff/`            | Cellpose                 | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
-| `mesmerwc/`, `mesmernuc/`   | Mesmer                   | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
-| `cellsamwc/`, `cellsamnuc/` | CellSAM                  | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
-| `smoothmasks/`              | `smooth_masks = true`    | `*_smoothed.tiff`                                   |
-| `cellmeasurement/`          | any segmentation         | `<sample>.geojson.gz`, `<sample>_mask.tiff`         |
-| `kronos2embeddings/`        | `enable_kronos = true`   | `<sample>_marker_report.txt`                        |
-| `segmentationreport/`       | `generate_report = true` | `<sample>/<sample>.html`                            |
-| `avitisegmentation/`, `avitistitched/`, `avitiplate/` | `--aviti_input` | See [AVITI24 cytoprofiling](#aviti24-cytoprofiling) |
-| `pipeline_info/`            | always                   | Nextflow reports, software versions                 |
+| Directory                                             | Written when             | Main files                                          |
+| ----------------------------------------------------- | ------------------------ | --------------------------------------------------- |
+| `extractmarkers/`                                     | `run_backsub = true`     | `<sample>_markers.csv`                              |
+| `backsub/`                                            | `run_backsub = true`     | `<sample>.ome.tif`, markers CSV                     |
+| `combinechannels/`                                    | any segmentation         | `<sample>_combined_channels.tiff`                   |
+| `sopa/`                                               | Cellpose                 | `<sample>.zarr`                                     |
+| `parquettotiff/`                                      | Cellpose                 | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
+| `mesmerwc/`, `mesmernuc/`                             | Mesmer                   | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
+| `cellsamwc/`, `cellsamnuc/`                           | CellSAM                  | `<sample>_whole-cell.tiff`, `<sample>_nuclear.tiff` |
+| `smoothmasks/`                                        | `smooth_masks = true`    | `*_smoothed.tiff`                                   |
+| `cellmeasurement/`                                    | any segmentation         | `<sample>.geojson.gz`, `<sample>_mask.tiff`         |
+| `kronos2embeddings/`                                  | `enable_kronos = true`   | `<sample>_marker_report.txt`                        |
+| `segmentationreport/`                                 | `generate_report = true` | `<sample>/<sample>.html`                            |
+| `avitisegmentation/`, `avitistitched/`, `avitiplate/` | `--aviti_input`          | See [AVITI24 cytoprofiling](#aviti24-cytoprofiling) |
+| `pipeline_info/`                                      | always                   | Nextflow reports, software versions                 |
 
 Nuclear masks (`*_nuclear.tiff`, `mesmernuc/`, `cellsamnuc/`) are written only
 when `use_whole_cell_only = false`.
