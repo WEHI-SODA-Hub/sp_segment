@@ -460,6 +460,8 @@
       
         
       
+        
+      
     
     
     
@@ -632,6 +634,34 @@
     
   
     KRONOS2 embeddings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/aviti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AVITI24 cytoprofiling
   
 
     
@@ -1963,6 +1993,24 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>cellsam_remove_border_cells</code> (default <code>true</code>). Set it to <code>false</code> to keep
   CellSAM cells that touch the image edge. Border cells were previously always
   removed.</li>
+<li>AVITI24 (Teton and Teton Atlas) cytoprofiling runs, with their own
+  samplesheet (<code>--aviti_input</code>) and <code>aviti_*</code> parameters. <code>--input</code> and
+  <code>--aviti_input</code> can be used together or on their own. See the "AVITI24
+  cytoprofiling" how-to page.</li>
+<li>Wells and tiles are found in the run directory. Each tile is segmented
+    with Cellpose v4 SAM, or with a Cellpose 3.x membrane model set per row
+    (<code>membrane_model</code>), and always with a Cellpose 3.x nuclear model
+    (<code>aviti_nuclear_model</code>). Models are looked up in <code>aviti_models_dir</code> and
+    checked at startup.</li>
+<li>Tile masks are written in the AVITI Cytocanvas layout. Tiles are stitched
+    per well and then measured, embedded and reported like other samples.
+    AVITI measurements always include nuclei, whatever <code>use_whole_cell_only</code>
+    is set to.</li>
+<li>A sample with more than one well is also assembled into a pyramidal plate
+    OME-TIFF and a merged GeoJSON for QuPath (<code>aviti_plate_assembly</code>), with
+    one plate report instead of per-well reports (<code>aviti_plate_report</code>).</li>
+<li>The pixel size is read from <code>RunParameters.json</code>. <code>pixel_size_microns</code>
+    (COMET's <code>0.28</code>) is used only when that field is missing.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>

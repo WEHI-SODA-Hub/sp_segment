@@ -460,6 +460,8 @@
       
         
       
+        
+      
     
     
     
@@ -632,6 +634,34 @@
     
   
     KRONOS2 embeddings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/aviti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AVITI24 cytoprofiling
   
 
     
@@ -937,6 +967,17 @@
     <span class="md-ellipsis">
       
         Cellpose preprocessing options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aviti24-segmentation-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AVITI24 segmentation options
       
     </span>
   </a>
@@ -1710,6 +1751,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aviti24-segmentation-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AVITI24 segmentation options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#kronos2-embedding-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1846,7 +1898,7 @@ same as other parameters.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="#input"><code>input</code></a> (required)</td>
+<td><a href="#input"><code>input</code></a></td>
 <td>string</td>
 <td></td>
 <td>Path to the samplesheet (CSV or YAML) that lists the images to process.</td>
@@ -2147,6 +2199,140 @@ same as other parameters.</p>
 <p>If unset, skimage uses 1/8 of the patch height and width: 375 pixels at <code>patch_width_pixel</code> 3000. Setting a fixed value stops the kernel size changing with the patch size. Has no effect while <code>cellpose_clip_limit</code> is 0.</p>
 <h4 id="cellpose_gaussian_sigma"><code>cellpose_gaussian_sigma</code><a class="headerlink" href="#cellpose_gaussian_sigma" title="Permanent link">&para;</a></h4>
 <p>sopa applies a gaussian filter to each patch before Cellpose. Cellpose applies no smoothing by default. <code>0</code> turns the filter off. Raise it only if your images are noisy enough to need smoothing before segmentation.</p>
+<h2 id="aviti24-segmentation-options">AVITI24 segmentation options<a class="headerlink" href="#aviti24-segmentation-options" title="Permanent link">&para;</a></h2>
+<p>Parameters used by the AVITI24/Teton/Teton Atlas cytoprofiling segmentation path (params.aviti_input), fully separate from the COMET/MIBI params.input samplesheet.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aviti_input</code></td>
+<td>string</td>
+<td></td>
+<td>Path to comma-separated file listing AVITI runs to segment (columns: sample, run_dir[, wells][, membrane_model][, cell_diameter]). Separate from --input.</td>
+</tr>
+<tr>
+<td><code>aviti_channel_mode</code></td>
+<td>string: <code>auto</code>, <code>2ch</code>, <code>3ch</code></td>
+<td><code>auto</code></td>
+<td>Force 2-channel (nucleus + membrane) or 3-channel (+ actin) cell-paint mode, or auto-detect per run from the presence of the Actin file.</td>
+</tr>
+<tr>
+<td><code>aviti_models_dir</code></td>
+<td>string</td>
+<td></td>
+<td>Shared directory containing the Cellpose 3.x model files for AVITI nuclear and membrane segmentation. Required when --aviti_input is set.</td>
+</tr>
+<tr>
+<td><code>aviti_nuclear_model</code></td>
+<td>string</td>
+<td><code>20250212_cellpose_nuc_8diam</code></td>
+<td>Name of the custom Cellpose 3.x nuclear model, resolved as <aviti_models_dir>/<aviti_nuclear_model>.</td>
+</tr>
+<tr>
+<td><code>aviti_wholecell_diameter</code></td>
+<td>number</td>
+<td><code>30</code></td>
+<td>Diameter (pixels) for the Cellpose v4 SAM whole-cell segmentation path.</td>
+</tr>
+<tr>
+<td><code>aviti_membrane_diameter</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Diameter (pixels) for the Cellpose 3.x membrane segmentation path. 0 uses the model's own trained diameter.</td>
+</tr>
+<tr>
+<td><code>aviti_nuclear_diameter</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Diameter (pixels) for the Cellpose 3.x nuclear segmentation path. 0 uses the model's own trained diameter.</td>
+</tr>
+<tr>
+<td><code>aviti_cellpose_flow_threshold</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Maximum flow error allowed for a mask to be kept, shared across all three AVITI segmentation stages.</td>
+</tr>
+<tr>
+<td><code>aviti_cellpose_cellprob_threshold</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Cutoff on Cellpose's per-pixel cell probability, shared across all three AVITI segmentation stages.</td>
+</tr>
+<tr>
+<td><code>aviti_cellpose_min_area</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Discard objects smaller than this many square pixels, shared by the whole-cell (v4 SAM) and Cellpose 3.x membrane paths. 0 (default) disables the filter.</td>
+</tr>
+<tr>
+<td><code>aviti_nuclear_min_area</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Discard nuclei smaller than this many square pixels (Cellpose 3.x nuclear path). Separate from aviti_cellpose_min_area since nuclei are far smaller than whole cells; 0 (default) disables the filter.</td>
+</tr>
+<tr>
+<td><code>aviti_tile_gap_microns</code> (hidden)</td>
+<td>number</td>
+<td><code>32.0</code></td>
+<td>Visual gap in microns inserted between adjacent tiles when stitching a well, for viewer clarity only -- not a measurement of the true stage gap between tiles.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_assembly</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Assemble every well's stitched output for a sample into one plate-level pyramidal OME-TIFF and one merged GeoJSON, viewable as a whole plate in QuPath. Additive to the per-well outputs, which are unaffected.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_report</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Generate the plate-level segmentation report (when the samplesheet row's wells covers the whole run). Set to false to keep the plate image/GeoJSON but skip the report, which needs substantially more memory than a per-well report.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_classify_by_well</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Tag every cell in the merged plate GeoJSON with its well as a QuPath classification, so objects can be coloured/filtered by well.</td>
+</tr>
+<tr>
+<td><code>aviti_well_gap_microns</code> (hidden)</td>
+<td>number</td>
+<td><code>500.0</code></td>
+<td>Visual gap in microns inserted between adjacent wells on the plate canvas.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_tile_size</code> (hidden)</td>
+<td>integer</td>
+<td><code>512</code></td>
+<td>Output plate OME-TIFF tile edge in pixels; must be a multiple of 16.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_max_levels</code> (hidden)</td>
+<td>integer</td>
+<td><code>8</code></td>
+<td>Maximum number of reduced-resolution pyramid levels written to the plate OME-TIFF.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_min_level_size</code> (hidden)</td>
+<td>integer</td>
+<td><code>1024</code></td>
+<td>Stop adding pyramid levels once both dimensions of the plate image are at most this many pixels.</td>
+</tr>
+<tr>
+<td><code>aviti_plate_compression</code> (hidden)</td>
+<td>string: <code>zlib</code>, <code>none</code>, <code>lzw</code></td>
+<td><code>zlib</code></td>
+<td>TIFF compression used for every pyramid level of the plate OME-TIFF.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="kronos2-embedding-options">KRONOS2 embedding options<a class="headerlink" href="#kronos2-embedding-options" title="Permanent link">&para;</a></h2>
 <p>Options for KRONOS2 per-cell foundation-model embeddings</p>
 <p>KRONOS2 is a foundation model for multiplex spatial proteomics. These parameters control the optional step that adds a 768-value embedding to every cell after cell measurement.</p>
@@ -2367,7 +2553,7 @@ same as other parameters.</p>
 <h4 id="environment_expansion"><code>environment_expansion</code><a class="headerlink" href="#environment_expansion" title="Permanent link">&para;</a></h4>
 <p>Measures mean, median, min, max and standard deviation of every channel in the zone from the cell boundary to 20 µm outside it, as one region (<code>Environment_20um</code>). The distance in pixels is computed from <code>pixel_size_microns</code>.</p>
 <h4 id="pixel_size_microns"><code>pixel_size_microns</code><a class="headerlink" href="#pixel_size_microns" title="Permanent link">&para;</a></h4>
-<p>COMET: 0.28. MIBI: 0.390625. OPAL: 0.4964.</p>
+<p>COMET: 0.28. MIBI: 0.390625. OPAL: 0.4964. AVITI: 0.48 (read from each run's RunParameters.json when present).</p>
 <h4 id="neighbors"><code>neighbors</code><a class="headerlink" href="#neighbors" title="Permanent link">&para;</a></h4>
 <p>For each cell, the mean of every numeric measurement over its nearest neighbours (up to this number, within 20 µm of the cell centroid) is added as <code>Neighbours: Mean: &lt;measurement&gt;</code>. Typical values: 5-10.</p>
 <h4 id="gzip_geojson"><code>gzip_geojson</code><a class="headerlink" href="#gzip_geojson" title="Permanent link">&para;</a></h4>

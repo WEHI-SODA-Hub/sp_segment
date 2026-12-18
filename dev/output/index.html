@@ -460,6 +460,8 @@
       
         
       
+        
+      
     
     
     
@@ -632,6 +634,34 @@
     
   
     KRONOS2 embeddings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/aviti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AVITI24 cytoprofiling
   
 
     
@@ -993,6 +1023,17 @@
     <span class="md-ellipsis">
       
         Segmentation report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aviti24-cytoprofiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AVITI24 cytoprofiling
       
     </span>
   </a>
@@ -1689,6 +1730,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aviti24-cytoprofiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AVITI24 cytoprofiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pipeline-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1791,6 +1843,11 @@ samplesheet. Which directories appear depends on the steps each sample runs.</p>
 <td><code>segmentationreport/</code></td>
 <td><code>generate_report = true</code></td>
 <td><code>&lt;sample&gt;/&lt;sample&gt;.html</code></td>
+</tr>
+<tr>
+<td><code>avitisegmentation/</code>, <code>avitistitched/</code>, <code>avitiplate/</code></td>
+<td><code>--aviti_input</code></td>
+<td>See <a href="#aviti24-cytoprofiling">AVITI24 cytoprofiling</a></td>
 </tr>
 <tr>
 <td><code>pipeline_info/</code></td>
@@ -1927,6 +1984,42 @@ masks. See <code>smooth_method</code> in <a href="../reference/parameters/#mask-
 <ul>
 <li><code>segmentationreport/&lt;sample&gt;/&lt;sample&gt;.html</code>: a QC report for the sample. It is
   most complete with <code>enable_measurements = true</code>.</li>
+</ul>
+<h2 id="aviti24-cytoprofiling">AVITI24 cytoprofiling<a class="headerlink" href="#aviti24-cytoprofiling" title="Permanent link">&para;</a></h2>
+<p>Written for samples in <code>--aviti_input</code>. <code>&lt;well&gt;</code> is a well id such as <code>A1</code>.
+Per-well results are named <code>&lt;sample&gt;__Well&lt;well&gt;</code>, so they do not collide with
+an <code>--input</code> sample of the same name. See
+<a href="../how-to/aviti/">AVITI24 cytoprofiling</a> for how they are made.</p>
+<p>Per tile, in the layout the AVITI Cytocanvas viewer expects:</p>
+<ul>
+<li><code>avitisegmentation/&lt;sample&gt;/CellSegmentation/Well&lt;well&gt;/&lt;tile&gt;_Cell.tif</code>:
+  whole-cell mask, <code>uint16</code>, one label per cell.</li>
+<li><code>avitisegmentation/&lt;sample&gt;/CellSegmentation/Well&lt;well&gt;/&lt;tile&gt;_Nuclear.tif</code>:
+  nuclear mask, <code>uint8</code>, 0 or 1. This is Elembio's convention, so it has no
+  per-nucleus labels. Stitching uses an unpublished labelled copy instead.</li>
+</ul>
+<p>Per well:</p>
+<ul>
+<li><code>avitistitched/&lt;sample&gt;/Well&lt;well&gt;/&lt;sample&gt;__Well&lt;well&gt;_image_stitched.tif</code>:
+  the stitched image.</li>
+<li><code>avitistitched/&lt;sample&gt;/Well&lt;well&gt;/&lt;sample&gt;__Well&lt;well&gt;_cell_stitched.tif</code>
+  and <code>..._nuclear_stitched.tif</code>: stitched masks, one label per cell or
+  nucleus.</li>
+<li><code>cellmeasurement/&lt;sample&gt;__Well&lt;well&gt;.geojson.gz</code> and the KRONOS2 and
+  segmentation report outputs, as for any other sample. Nuclear measurements
+  are always written for AVITI.</li>
+</ul>
+<p>Per plate, only for a sample with more than one well and
+<code>aviti_plate_assembly = true</code>:</p>
+<ul>
+<li><code>avitiplate/&lt;sample&gt;/&lt;sample&gt;_plate.ome.tif</code>: pyramidal OME-TIFF of every
+  well on the plate grid. Opens in QuPath.</li>
+<li><code>avitiplate/&lt;sample&gt;/&lt;sample&gt;_plate.geojson.gz</code>: every cell in plate
+  coordinates, plus one labelled rectangle per well. Import it into QuPath
+  over the plate image.</li>
+<li><code>avitiplate/&lt;sample&gt;/&lt;sample&gt;_plate_layout.csv</code>: where each well was placed
+  (<code>well,col,row,x0,y0,width,height</code>).</li>
+<li><code>avitiplate/&lt;sample&gt;/&lt;sample&gt;_plate_overview.tif</code>: a small overview image.</li>
 </ul>
 <h2 id="pipeline-information">Pipeline information<a class="headerlink" href="#pipeline-information" title="Permanent link">&para;</a></h2>
 <p><code>pipeline_info/</code> contains:</p>
