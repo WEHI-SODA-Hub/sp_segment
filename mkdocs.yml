@@ -91,6 +91,7 @@ nav:
       - Expand cells: how-to/expand-cells.md
       - Run several methods on one image: how-to/multiple-methods.md
       - KRONOS2 embeddings: how-to/kronos2.md
+      - AVITI24 cytoprofiling: how-to/aviti.md
       - Resume a killed measurement task: how-to/resume-measurement.md
       - View results in QuPath: how-to/qupath.md
   - Reference:

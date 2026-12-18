@@ -19,7 +19,7 @@ Define where the pipeline should find input data and save output data.
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| [`input`](#input) (required) | string |  | Path to the samplesheet (CSV or YAML) that lists the images to process. |
+| [`input`](#input) | string |  | Path to the samplesheet (CSV or YAML) that lists the images to process. |
 | `outdir` (required) | string |  | The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure. |
 | [`email`](#email) | string |  | Email address for completion summary. |
 
@@ -206,6 +206,33 @@ If unset, skimage uses 1/8 of the patch height and width: 375 pixels at `patch_w
 
 sopa applies a gaussian filter to each patch before Cellpose. Cellpose applies no smoothing by default. `0` turns the filter off. Raise it only if your images are noisy enough to need smoothing before segmentation.
 
+## AVITI24 segmentation options
+
+Parameters used by the AVITI24/Teton/Teton Atlas cytoprofiling segmentation path (params.aviti_input), fully separate from the COMET/MIBI params.input samplesheet.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aviti_input` | string |  | Path to comma-separated file listing AVITI runs to segment (columns: sample, run_dir[, wells][, membrane_model][, cell_diameter]). Separate from --input. |
+| `aviti_channel_mode` | string: `auto`, `2ch`, `3ch` | `auto` | Force 2-channel (nucleus + membrane) or 3-channel (+ actin) cell-paint mode, or auto-detect per run from the presence of the Actin file. |
+| `aviti_models_dir` | string |  | Shared directory containing the Cellpose 3.x model files for AVITI nuclear and membrane segmentation. Required when --aviti_input is set. |
+| `aviti_nuclear_model` | string | `20250212_cellpose_nuc_8diam` | Name of the custom Cellpose 3.x nuclear model, resolved as <aviti_models_dir>/<aviti_nuclear_model>. |
+| `aviti_wholecell_diameter` | number | `30` | Diameter (pixels) for the Cellpose v4 SAM whole-cell segmentation path. |
+| `aviti_membrane_diameter` | number | `0` | Diameter (pixels) for the Cellpose 3.x membrane segmentation path. 0 uses the model's own trained diameter. |
+| `aviti_nuclear_diameter` | number | `0` | Diameter (pixels) for the Cellpose 3.x nuclear segmentation path. 0 uses the model's own trained diameter. |
+| `aviti_cellpose_flow_threshold` | number | `0.4` | Maximum flow error allowed for a mask to be kept, shared across all three AVITI segmentation stages. |
+| `aviti_cellpose_cellprob_threshold` | number | `0.0` | Cutoff on Cellpose's per-pixel cell probability, shared across all three AVITI segmentation stages. |
+| `aviti_cellpose_min_area` | number | `0` | Discard objects smaller than this many square pixels, shared by the whole-cell (v4 SAM) and Cellpose 3.x membrane paths. 0 (default) disables the filter. |
+| `aviti_nuclear_min_area` | number | `0` | Discard nuclei smaller than this many square pixels (Cellpose 3.x nuclear path). Separate from aviti_cellpose_min_area since nuclei are far smaller than whole cells; 0 (default) disables the filter. |
+| `aviti_tile_gap_microns` (hidden) | number | `32.0` | Visual gap in microns inserted between adjacent tiles when stitching a well, for viewer clarity only -- not a measurement of the true stage gap between tiles. |
+| `aviti_plate_assembly` | boolean | `true` | Assemble every well's stitched output for a sample into one plate-level pyramidal OME-TIFF and one merged GeoJSON, viewable as a whole plate in QuPath. Additive to the per-well outputs, which are unaffected. |
+| `aviti_plate_report` | boolean | `true` | Generate the plate-level segmentation report (when the samplesheet row's wells covers the whole run). Set to false to keep the plate image/GeoJSON but skip the report, which needs substantially more memory than a per-well report. |
+| `aviti_plate_classify_by_well` | boolean | `false` | Tag every cell in the merged plate GeoJSON with its well as a QuPath classification, so objects can be coloured/filtered by well. |
+| `aviti_well_gap_microns` (hidden) | number | `500.0` | Visual gap in microns inserted between adjacent wells on the plate canvas. |
+| `aviti_plate_tile_size` (hidden) | integer | `512` | Output plate OME-TIFF tile edge in pixels; must be a multiple of 16. |
+| `aviti_plate_max_levels` (hidden) | integer | `8` | Maximum number of reduced-resolution pyramid levels written to the plate OME-TIFF. |
+| `aviti_plate_min_level_size` (hidden) | integer | `1024` | Stop adding pyramid levels once both dimensions of the plate image are at most this many pixels. |
+| `aviti_plate_compression` (hidden) | string: `zlib`, `none`, `lzw` | `zlib` | TIFF compression used for every pyramid level of the plate OME-TIFF. |
+
 ## KRONOS2 embedding options
 
 Options for KRONOS2 per-cell foundation-model embeddings
@@ -311,7 +338,7 @@ Measures mean, median, min, max and standard deviation of every channel in the z
 
 #### `pixel_size_microns`
 
-COMET: 0.28. MIBI: 0.390625. OPAL: 0.4964.
+COMET: 0.28. MIBI: 0.390625. OPAL: 0.4964. AVITI: 0.48 (read from each run's RunParameters.json when present).
 
 #### `neighbors`
 

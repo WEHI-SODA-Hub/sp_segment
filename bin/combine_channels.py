@@ -6,7 +6,7 @@ Description : Takes a multichannel TIFF (OME-TIFF including OPAL OME/QPTIFF,
               stdout: the nuclear channel, and a membrane channel that is
               either one input channel or a combination of several (the
               per-pixel maximum, or the mean of percentile-rescaled channels).
-Copyright   : (c) WEHI SODA Hub, 2025
+Copyright   : (c) WEHI SODA Hub, 2026
 License     : MIT
 Maintainer  : Marek Cmero (@mcmero)
 Portability : POSIX

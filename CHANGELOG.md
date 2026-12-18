@@ -42,6 +42,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `cellsam_remove_border_cells` (default `true`). Set it to `false` to keep
   CellSAM cells that touch the image edge. Border cells were previously always
   removed.
+- AVITI24 (Teton and Teton Atlas) cytoprofiling runs, with their own
+  samplesheet (`--aviti_input`) and `aviti_*` parameters. `--input` and
+  `--aviti_input` can be used together or on their own. See the "AVITI24
+  cytoprofiling" how-to page.
+  - Wells and tiles are found in the run directory. Each tile is segmented
+    with Cellpose v4 SAM, or with a Cellpose 3.x membrane model set per row
+    (`membrane_model`), and always with a Cellpose 3.x nuclear model
+    (`aviti_nuclear_model`). Models are looked up in `aviti_models_dir` and
+    checked at startup.
+  - Tile masks are written in the AVITI Cytocanvas layout. Tiles are stitched
+    per well and then measured, embedded and reported like other samples.
+    AVITI measurements always include nuclei, whatever `use_whole_cell_only`
+    is set to.
+  - A sample with more than one well is also assembled into a pyramidal plate
+    OME-TIFF and a merged GeoJSON for QuPath (`aviti_plate_assembly`), with
+    one plate report instead of per-well reports (`aviti_plate_report`).
+  - The pixel size is read from `RunParameters.json`. `pixel_size_microns`
+    (COMET's `0.28`) is used only when that field is missing.
 
 ### Removed
 

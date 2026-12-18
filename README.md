@@ -26,6 +26,12 @@ with Cellpose, Mesmer or CellSAM, measure shape and per-channel intensity for
 each cell, add KRONOS2 embeddings, and write a QC report. The cells and their
 measurements are written to a GeoJSON file that opens in QuPath.
 
+AVITI24 (Teton and Teton Atlas) cytoprofiling runs have their own samplesheet
+(`--aviti_input`). Wells and tiles are found in the run directory, each tile is
+segmented with Cellpose, and the tiles are stitched into one image per well.
+Runs with more than one well are also assembled into one plate image for
+QuPath. See [AVITI24 cytoprofiling](docs/how-to/aviti.md).
+
 **Documentation: <https://wehi-soda-hub.github.io/sp_segment/>** (also readable
 in [`docs/`](docs/README.md)).
 
@@ -108,6 +114,7 @@ Next steps:
 - [Samplesheet](docs/reference/samplesheet.md) and
   [parameters](docs/reference/parameters.md)
 - [Outputs](docs/output.md)
+- [AVITI24 cytoprofiling](docs/how-to/aviti.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
 ## Tools

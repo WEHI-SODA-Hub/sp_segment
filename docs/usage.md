@@ -51,6 +51,9 @@ Rules:
   `:`. Channel names can contain spaces but not `"`, `'`, `:` or `,`.
 - Paths must not contain spaces.
 
+AVITI24 runs use a separate samplesheet passed with `--aviti_input`. See
+[AVITI24 cytoprofiling](how-to/aviti.md).
+
 The full column list is in [Samplesheet](reference/samplesheet.md). An example
 is in
 [`assets/samplesheet.csv`](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/assets/samplesheet.csv).

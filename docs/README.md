@@ -11,6 +11,7 @@ The same pages can be read here on GitHub:
   [large and dense images](how-to/large-images.md),
   [several methods on one image](how-to/multiple-methods.md),
   [KRONOS2 embeddings](how-to/kronos2.md),
+  [AVITI24 cytoprofiling](how-to/aviti.md),
   [resume a killed measurement task](how-to/resume-measurement.md),
   [view results in QuPath](how-to/qupath.md)
 - Reference: [samplesheet](reference/samplesheet.md),

@@ -176,10 +176,14 @@ def test_mibi_names(mibi_tiff):
 
 
 def test_mibi_series_with_singleton_axis():
-    # The repository's MIBI test image reads as one (1, Y, X) series per page.
+    # The repository's MIBI test image reads as one series per page: (1, Y, X)
+    # on older tifffile, (Y, X) on newer releases that drop the singleton axis.
     path = Path(__file__).resolve().parents[1] / "data" / "mesmer" / "test_data.tiff"
     with tifffile.TiffFile(path) as tif:
-        assert [s.shape for s in tif.series] == [(1, 512, 512), (1, 512, 512)]
+        assert [s.shape for s in tif.series] in (
+            [(1, 512, 512), (1, 512, 512)],
+            [(512, 512), (512, 512)],
+        )
         assert channel_layout(tif) == ("split", 2)
     assert get_channel_names(path) == ["nuclear", "membrane"]
     assert read_channels(path, [1, 0]).shape == (2, 512, 512)

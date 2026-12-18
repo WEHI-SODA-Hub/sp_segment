@@ -24,12 +24,20 @@ process CELLMEASUREMENT {
     def prefix = task.ext.prefix ?: "${meta.id}"
     // The nuclear mask is used only in paired mode. With expand_only_without_membrane
     // in whole-cell-only mode, nuclei are segmented for EXPANDCELLS alone, and the
-    // nuclear input here is not passed on.
-    def nuclear_mask_flag = params.use_whole_cell_only ? '' : "--nuclear-mask ${nuclear_mask}"
+    // nuclear input here is not passed on. task.ext.whole_cell_only lets a caller
+    // override the global param (AVITI always measures nuclei).
+    def whole_cell_only = task.ext.whole_cell_only != null ? task.ext.whole_cell_only : params.use_whole_cell_only
+    def nuclear_mask_flag = whole_cell_only ? '' : "--nuclear-mask ${nuclear_mask}"
     // Resolved against the launch directory, not the task work directory, so the
     // checkpoint survives the fresh work dir that Nextflow allocates on retry.
     def checkpoint_flag = params.geometry_checkpoint_dir ?
         "--geometry-checkpoint-dir ${file(params.geometry_checkpoint_dir).toAbsolutePath()}/${meta.id}" : ''
+    // A per-run pixel size (AVITI reads it from the instrument's own
+    // RunParameters.json) overrides the global params.pixel_size_microns in
+    // ext.args. It must come *after* args, since typer/click keeps the last
+    // occurrence of a repeated option. Absent for COMET/MIBI callers, whose
+    // meta carries no pixel_size_microns, leaving their behaviour unchanged.
+    def pixel_size_arg = meta.pixel_size_microns ? "--pixel-size-microns=${meta.pixel_size_microns}" : ''
     """
     cellmeasurement \\
         --whole-cell-mask ${whole_cell_mask} \\
@@ -39,7 +47,8 @@ process CELLMEASUREMENT {
         --output-mask ${prefix}_mask.tiff \\
         --threads ${task.cpus} \\
         ${checkpoint_flag} \\
-        ${args}
+        ${args} \\
+        ${pixel_size_arg}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
