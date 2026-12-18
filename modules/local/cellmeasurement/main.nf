@@ -22,8 +22,10 @@ process CELLMEASUREMENT {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
-    // task.ext.whole_cell_only lets a caller override the global param (AVITI
-    // always measures nuclei).
+    // The nuclear mask is used only in paired mode. With expand_only_without_membrane
+    // in whole-cell-only mode, nuclei are segmented for EXPANDCELLS alone, and the
+    // nuclear input here is not passed on. task.ext.whole_cell_only lets a caller
+    // override the global param (AVITI always measures nuclei).
     def whole_cell_only = task.ext.whole_cell_only != null ? task.ext.whole_cell_only : params.use_whole_cell_only
     def nuclear_mask_flag = whole_cell_only ? '' : "--nuclear-mask ${nuclear_mask}"
     // Resolved against the launch directory, not the task work directory, so the

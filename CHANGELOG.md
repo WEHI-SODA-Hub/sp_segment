@@ -21,6 +21,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `cell_expansion_microns` (default `0`, off) grows each cell outward by a
+  fixed distance in µm. Growth stops where two cells meet. A new `EXPANDCELLS`
+  step runs before measurement when it is set.
+- `expand_only_without_membrane` (default `false`). Each sample is also
+  segmented from the nuclear channel alone. Whole-cell masks that match their
+  nuclear-channel mask (IoU of at least `expand_match_iou`, default `0.8`) are
+  grown, and nuclear-channel masks with no whole-cell mask are added as cells
+  and grown. Other whole-cell masks keep their outline, and no cell is
+  removed. The second segmentation runs even when `use_whole_cell_only` is
+  `true`, and the run logs a warning that segmentation can take up to about
+  twice as long. Cells that are almost all nucleus, such as tumour cells in
+  dense areas, also match their nuclear-channel mask and are grown; the run
+  logs a warning about this when the option is on.
 - `combine_method norm_mean` for Cellpose and CellSAM. Each membrane channel is
   rescaled to its own 50th–99.5th percentile, then the channels are averaged,
   so a dim marker is not hidden by a bright one. `max` stays the default. A
@@ -54,6 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `membrane_channels` set to the nuclear channel (for example `DAPI`) failed
+  in Cellpose with `InvalidIndexError`, because the combined image had two
+  channels with the same name. The membrane copy is now named
+  `<nuclear>_membrane`.
 - **:warning: Background subtraction could use another sample's markers
   file.** With two or more `run_backsub` samples in one run, an image could be
   corrected with another slide's exposure times and background channels.
@@ -70,6 +87,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   outputs, dropped samples or crashed.
 - Channel names can contain any character except `"`, `'`, `:` and `,`, and
   names with spaces are passed correctly to every tool.
+- `combine_channels` keeps the resolution of float images. Float channels (for
+  example OPAL component data, often with values below 50) were rounded to
+  integers before segmentation, which left few intensity levels: a channel
+  with values 0–5 kept 6. Float channels now have negative values set to 0
+  and are scaled so their maximum is 65535 before rounding. Integer images
+  are unchanged.
 - `combine_channels` reads images that store one channel per OME Image (COMET
   `_fixed` exports), panels with a repeated channel name, and TIFFs with a
   plain JSON description. It reads only the nuclear and membrane channels and

@@ -23,6 +23,7 @@ dev = [
     "rasterio",
     "shapely",
     "pyarrow",
+    "scikit-image",
     "typer",
 ]
 
