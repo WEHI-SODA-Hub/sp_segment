@@ -1942,6 +1942,9 @@ node, in a Python environment with cellpose 4.2.1.1 installed:</p>
 <code>process_multi</code>, <code>process_single</code>, <code>process_gpu</code>) that sets its CPUs, memory and
 time. The resource profiles set these per label. See
 <a href="../reference/profiles/">Resource profiles</a>.</p>
+<p><code>SOPA_SEGMENTATIONCELLPOSE</code> has its own request (4 CPUs, 16 GB, 1 hour). Change
+it with <code>withName: 'SOPA_SEGMENTATIONCELLPOSE'</code>; a <code>withLabel: 'process_gpu'</code>
+setting does not change its CPUs, memory or time.</p>
 <p>To change one process, write a config file and pass it with <code>-c</code>:</p>
 <div class="highlight"><span class="filename">custom.config</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">process</span><span class="w"> </span><span class="o">{</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nl">withName:</span><span class="w"> </span><span class="s1">'CELLMEASUREMENT'</span><span class="w"> </span><span class="o">{</span>

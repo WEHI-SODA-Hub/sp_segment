@@ -1965,6 +1965,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   keeps cells from 100 to 199 pixels² that were removed before. Set
   <code>--cellpose_min_area 200</code> to match earlier results. <code>cellsam_min_area</code> still
   defaults to <code>200</code>.</li>
+<li>Each Cellpose patch task (<code>SOPA_SEGMENTATIONCELLPOSE</code>) now requests 4 CPUs,
+  16 GB and 1 hour in every profile, instead of the <code>process_gpu</code> values (up to
+  24 CPUs, 450 GB and 48 hours). A <code>withLabel: 'process_gpu'</code> setting in a
+  custom config no longer changes these three values; use <code>withName</code>.</li>
 <li>The <strong>Mask smoothing options</strong> and <strong>Cellpose preprocessing options</strong>
   parameters are hidden in <code>--help</code> and the Seqera Platform launch form. Show
   them with <code>--show_hidden</code>. They can still be set, and their defaults are

@@ -1619,7 +1619,7 @@ container profile, for example <code>-profile apptainer,medium</code>.</p>
   <code>gpuq</code> with <code>--gres=gpu:1 --constraint=Ampere</code></li>
 <li>give GPU tasks the <code>--nv</code> (Apptainer, Singularity) or <code>--gpus all</code> (Docker)
   container option</li>
-<li>set a time limit of 48 hours per task</li>
+<li>set a time limit of 48 hours per task, except <code>SOPA_SEGMENTATIONCELLPOSE</code></li>
 <li>submit at most 10 jobs at a time (<code>queueSize = 10</code>), one every 10 seconds</li>
 <li>multiply memory by the attempt number, so a retried task gets twice the memory</li>
 </ul>
@@ -1673,6 +1673,11 @@ another cluster, write your own profile or override <code>queue</code> and
 <a href="../../how-to/large-images/">Large and dense images</a>.</p>
 <h2 id="requests-per-label">Requests per label<a class="headerlink" href="#requests-per-label" title="Permanent link">&para;</a></h2>
 <p>CPUs / memory on the first attempt. Every label has a 48-hour time limit.</p>
+<p><code>SOPA_SEGMENTATIONCELLPOSE</code> does not use the <code>process_gpu</code> values. Each task
+segments one patch and requests 4 CPUs, 16 GB and 1 hour in every profile, so
+that Slurm can start the tasks sooner. A retried task gets twice the memory and
+time. If you use a <code>patch_width_pixel</code> much larger than the default of 3000,
+check the memory of these tasks in the execution report.</p>
 <table>
 <thead>
 <tr>
@@ -1818,7 +1823,7 @@ another cluster, write your own profile or override <code>queue</code> and
 </tr>
 <tr>
 <td><code>SOPA_SEGMENTATIONCELLPOSE</code></td>
-<td><code>process_gpu</code></td>
+<td><code>process_gpu</code> (GPU options only)</td>
 </tr>
 <tr>
 <td><code>SOPA_RESOLVECELLPOSE</code></td>
