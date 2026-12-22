@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keeps cells from 100 to 199 pixels² that were removed before. Set
   `--cellpose_min_area 200` to match earlier results. `cellsam_min_area` still
   defaults to `200`.
+- Each Cellpose patch task (`SOPA_SEGMENTATIONCELLPOSE`) now requests 4 CPUs,
+  16 GB and 1 hour in every profile, instead of the `process_gpu` values (up to
+  24 CPUs, 450 GB and 48 hours). A `withLabel: 'process_gpu'` setting in a
+  custom config no longer changes these three values; use `withName`.
 - The **Mask smoothing options** and **Cellpose preprocessing options**
   parameters are hidden in `--help` and the Seqera Platform launch form. Show
   them with `--show_hidden`. They can still be set, and their defaults are
