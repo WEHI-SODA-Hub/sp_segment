@@ -203,6 +203,10 @@ Each process has a label (`process_low`, `process_medium`, `process_high`,
 time. The resource profiles set these per label. See
 [Resource profiles](reference/profiles.md).
 
+`SOPA_SEGMENTATIONCELLPOSE` has its own request (4 CPUs, 16 GB, 1 hour). Change
+it with `withName: 'SOPA_SEGMENTATIONCELLPOSE'`; a `withLabel: 'process_gpu'`
+setting does not change its CPUs, memory or time.
+
 To change one process, write a config file and pass it with `-c`:
 
 ```groovy title="custom.config"

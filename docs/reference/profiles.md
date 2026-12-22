@@ -9,7 +9,7 @@ All resource profiles:
   `gpuq` with `--gres=gpu:1 --constraint=Ampere`
 - give GPU tasks the `--nv` (Apptainer, Singularity) or `--gpus all` (Docker)
   container option
-- set a time limit of 48 hours per task
+- set a time limit of 48 hours per task, except `SOPA_SEGMENTATIONCELLPOSE`
 - submit at most 10 jobs at a time (`queueSize = 10`), one every 10 seconds
 - multiply memory by the attempt number, so a retried task gets twice the memory
 
@@ -35,6 +35,12 @@ Memory use depends more on the number of cells than on the file size. The
 ## Requests per label
 
 CPUs / memory on the first attempt. Every label has a 48-hour time limit.
+
+`SOPA_SEGMENTATIONCELLPOSE` does not use the `process_gpu` values. Each task
+segments one patch and requests 4 CPUs, 16 GB and 1 hour in every profile, so
+that Slurm can start the tasks sooner. A retried task gets twice the memory and
+time. If you use a `patch_width_pixel` much larger than the default of 3000,
+check the memory of these tasks in the execution report.
 
 | Label            | `small`    | `medium`    | `large`     | `wehi_small` | `wehi_med`  | `wehi_large` |
 | ---------------- | ---------- | ----------- | ----------- | ------------ | ----------- | ------------ |
@@ -65,23 +71,23 @@ Memory and the 6-hour limits are multiplied by the attempt number.
 
 ## Labels used by each process
 
-| Process                     | Label            |
-| --------------------------- | ---------------- |
-| `EXTRACTMARKERS`            | `process_low`    |
-| `BACKSUB`                   | `process_single` |
-| `COMBINECHANNELS`           | `process_high`   |
-| `SOPA_CONVERT`              | `process_high`   |
-| `SOPA_PATCHIFYIMAGE`        | `process_low`    |
-| `SOPA_SEGMENTATIONCELLPOSE` | `process_gpu`    |
-| `SOPA_RESOLVECELLPOSE`      | `process_low`    |
-| `PARQUETTOTIFF`             | `process_medium` |
-| `CELLPOSEMODEL`             | `process_single` |
-| `MESMERSEGMENT`             | `process_multi`  |
-| `CELLSAMSEGMENT`            | `process_gpu`    |
-| `SMOOTHMASKS`               | `process_medium` |
-| `CELLMEASUREMENT`           | `process_multi`  |
-| `KRONOS2EMBEDDINGS`         | `process_gpu`    |
-| `SEGMENTATIONREPORT`        | `process_high`   |
+| Process                     | Label                            |
+| --------------------------- | -------------------------------- |
+| `EXTRACTMARKERS`            | `process_low`                    |
+| `BACKSUB`                   | `process_single`                 |
+| `COMBINECHANNELS`           | `process_high`                   |
+| `SOPA_CONVERT`              | `process_high`                   |
+| `SOPA_PATCHIFYIMAGE`        | `process_low`                    |
+| `SOPA_SEGMENTATIONCELLPOSE` | `process_gpu` (GPU options only) |
+| `SOPA_RESOLVECELLPOSE`      | `process_low`                    |
+| `PARQUETTOTIFF`             | `process_medium`                 |
+| `CELLPOSEMODEL`             | `process_single`                 |
+| `MESMERSEGMENT`             | `process_multi`                  |
+| `CELLSAMSEGMENT`            | `process_gpu`                    |
+| `SMOOTHMASKS`               | `process_medium`                 |
+| `CELLMEASUREMENT`           | `process_multi`                  |
+| `KRONOS2EMBEDDINGS`         | `process_gpu`                    |
+| `SEGMENTATIONREPORT`        | `process_high`                   |
 
 To change one process, see
 [Changing resources](../usage.md#changing-resources).
